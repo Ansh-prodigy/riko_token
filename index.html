@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riko Token System - Ultra Premium Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="animated-bg">
+        <div class="aurora-layer"></div>
+        <div class="particle-layer" id="particleLayer"></div>
+        <div class="mesh-gradient"></div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-card glass-panel">
+            <div class="login-header">
+                <h1 class="neon-text">RIKO TOKEN SYSTEM</h1>
+                <p class="subtitle-text">Ultra Premium Dashboard - Patswap Technologies LLP</p>
+                <div class="login-pulse-ring"></div>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="form-group floating-input">
+                    <input type="text" id="username" class="form-control" required>
+                    <label for="username" class="floating-label">Username</label>
+                    <div class="input-glow"></div>
+                </div>
+                <div class="form-group floating-input">
+                    <input type="password" id="password" class="form-control" required>
+                    <label for="password" class="floating-label">Password</label>
+                    <div class="input-glow"></div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-premium">
+                    <span class="btn-text">LOGIN</span>
+                    <div class="btn-glow"></div>
+                    <div class="btn-ripple"></div>
+                </button>
+            </form>
+            <div class="login-help">
+                <small class="help-text">Use: admin / admin123</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="app-container hidden">
+        <!-- Navigation -->
+        <nav class="nav-bar glass-panel">
+            <div class="nav-brand">
+                <h2 class="brand-title">RIKO TOKEN SYSTEM</h2>
+                <span class="brand-subtitle">Patswap Technologies LLP</span>
+                <div class="brand-glow"></div>
+            </div>
+            <div class="nav-menu">
+                <button class="nav-btn active" data-view="dashboard">
+                    <span>Dashboard</span>
+                    <div class="nav-indicator"></div>
+                </button>
+                <button class="nav-btn" data-view="award">
+                    <span>Award Tokens</span>
+                    <div class="nav-indicator"></div>
+                </button>
+                <button class="nav-btn" data-view="calendar">
+                    <span>Calendar</span>
+                    <div class="nav-indicator"></div>
+                </button>
+                <button class="nav-btn" data-view="awardLog">
+                    <span>Award Log</span>
+                    <div class="nav-indicator"></div>
+                </button>
+                <button class="logout-btn">
+                    <span>Logout</span>
+                    <div class="btn-glow"></div>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Hero Status Panel -->
+        <div class="hero-status glass-panel">
+            <div class="hero-grid">
+                <div class="hero-stat">
+                    <div class="stat-icon pulse-glow">💰</div>
+                    <div class="stat-content">
+                        <h3 class="stat-label">TOKEN POOL</h3>
+                        <div class="stat-value neon-text" id="heroTokenPool">62,000</div>
+                        <div class="progress-ring" id="tokenRing">
+                            <svg class="progress-svg" viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="54" class="progress-track"></circle>
+                                <circle cx="60" cy="60" r="54" class="progress-fill" id="tokenProgress"></circle>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-stat">
+                    <div class="stat-icon pulse-glow">👥</div>
+                    <div class="stat-content">
+                        <h3 class="stat-label">ACTIVE USERS</h3>
+                        <div class="stat-value neon-text">6</div>
+                    </div>
+                </div>
+                <div class="hero-stat">
+                    <div class="stat-icon pulse-glow">🎯</div>
+                    <div class="stat-content">
+                        <h3 class="stat-label">DISTRIBUTED</h3>
+                        <div class="stat-value neon-text" id="totalDistributed">0</div>
+                    </div>
+                </div>
+                <div class="hero-stat">
+                    <div class="stat-icon pulse-glow">⚡</div>
+                    <div class="stat-content">
+                        <h3 class="stat-label">STATUS</h3>
+                        <div class="stat-value status-live" id="systemStatus">LIVE</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard View -->
+        <div id="dashboardView" class="view-container">
+            <div class="dashboard-header">
+                <h1 class="page-title">MISSION CONTROL</h1>
+                <p class="page-subtitle">Token distribution running from August 31 to October 31, 2025</p>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-card glass-panel" data-member-id="1">
+                    <div class="member-header">
+                        <div class="member-avatar cyan-glow">
+                            <span>AA</span>
+                            <div class="avatar-ring"></div>
+                        </div>
+                        <div class="member-info">
+                            <h3 class="member-name">Ansh Agnihotri</h3>
+                            <span class="member-role">Machine Software Development Intern</span>
+                            <p class="member-email">ansh.patswaptech@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="member-stats">
+                        <div class="token-display">
+                            <div class="token-count neon-text" id="anshTokens">0</div>
+                            <p class="token-label">RIKO TOKENS</p>
+                            <div class="progress-bar-modern">
+                                <div class="progress-fill-modern cyan-fill" id="anshProgress"></div>
+                                <div class="progress-glow cyan-glow"></div>
+                            </div>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="action-btn quick-award-btn" data-member="1" data-amount="10">+10</button>
+                            <button class="action-btn quick-award-btn" data-member="1" data-amount="20">+20</button>
+                            <button class="action-btn quick-award-btn" data-member="1" data-amount="50">+50</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-card glass-panel" data-member-id="2">
+                    <div class="member-header">
+                        <div class="member-avatar magenta-glow">
+                            <span>M</span>
+                            <div class="avatar-ring"></div>
+                        </div>
+                        <div class="member-info">
+                            <h3 class="member-name">Muskan</h3>
+                            <span class="member-role">Machine Software Development Intern</span>
+                            <p class="member-email">muskan.patswap@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="member-stats">
+                        <div class="token-display">
+                            <div class="token-count neon-text" id="muskanTokens">0</div>
+                            <p class="token-label">RIKO TOKENS</p>
+                            <div class="progress-bar-modern">
+                                <div class="progress-fill-modern magenta-fill" id="muskanProgress"></div>
+                                <div class="progress-glow magenta-glow"></div>
+                            </div>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="action-btn quick-award-btn" data-member="2" data-amount="10">+10</button>
+                            <button class="action-btn quick-award-btn" data-member="2" data-amount="20">+20</button>
+                            <button class="action-btn quick-award-btn" data-member="2" data-amount="50">+50</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-card glass-panel" data-member-id="3">
+                    <div class="member-header">
+                        <div class="member-avatar gold-glow">
+                            <span>T</span>
+                            <div class="avatar-ring"></div>
+                        </div>
+                        <div class="member-info">
+                            <h3 class="member-name">Tushar</h3>
+                            <span class="member-role">ML Software Engineer</span>
+                            <p class="member-email">tushar.patswap@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="member-stats">
+                        <div class="token-display">
+                            <div class="token-count neon-text" id="tusharTokens">0</div>
+                            <p class="token-label">RIKO TOKENS</p>
+                            <div class="progress-bar-modern">
+                                <div class="progress-fill-modern gold-fill" id="tusharProgress"></div>
+                                <div class="progress-glow gold-glow"></div>
+                            </div>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="action-btn quick-award-btn" data-member="3" data-amount="10">+10</button>
+                            <button class="action-btn quick-award-btn" data-member="3" data-amount="20">+20</button>
+                            <button class="action-btn quick-award-btn" data-member="3" data-amount="50">+50</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-card glass-panel" data-member-id="4">
+                    <div class="member-header">
+                        <div class="member-avatar green-glow">
+                            <span>Y</span>
+                            <div class="avatar-ring"></div>
+                        </div>
+                        <div class="member-info">
+                            <h3 class="member-name">Yash</h3>
+                            <span class="member-role">ML Software Engineer</span>
+                            <p class="member-email">yash.patswap@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="member-stats">
+                        <div class="token-display">
+                            <div class="token-count neon-text" id="yashTokens">0</div>
+                            <p class="token-label">RIKO TOKENS</p>
+                            <div class="progress-bar-modern">
+                                <div class="progress-fill-modern green-fill" id="yashProgress"></div>
+                                <div class="progress-glow green-glow"></div>
+                            </div>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="action-btn quick-award-btn" data-member="4" data-amount="10">+10</button>
+                            <button class="action-btn quick-award-btn" data-member="4" data-amount="20">+20</button>
+                            <button class="action-btn quick-award-btn" data-member="4" data-amount="50">+50</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-card glass-panel" data-member-id="5">
+                    <div class="member-header">
+                        <div class="member-avatar orange-glow">
+                            <span>V</span>
+                            <div class="avatar-ring"></div>
+                        </div>
+                        <div class="member-info">
+                            <h3 class="member-name">Vikramjeet</h3>
+                            <span class="member-role">ML Software Engineer</span>
+                            <p class="member-email">vikramjeet.patswap@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="member-stats">
+                        <div class="token-display">
+                            <div class="token-count neon-text" id="vikramjeetTokens">0</div>
+                            <p class="token-label">RIKO TOKENS</p>
+                            <div class="progress-bar-modern">
+                                <div class="progress-fill-modern orange-fill" id="vikramjeetProgress"></div>
+                                <div class="progress-glow orange-glow"></div>
+                            </div>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="action-btn quick-award-btn" data-member="5" data-amount="10">+10</button>
+                            <button class="action-btn quick-award-btn" data-member="5" data-amount="20">+20</button>
+                            <button class="action-btn quick-award-btn" data-member="5" data-amount="50">+50</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-card glass-panel" data-member-id="6">
+                    <div class="member-header">
+                        <div class="member-avatar purple-glow">
+                            <span>H</span>
+                            <div class="avatar-ring"></div>
+                        </div>
+                        <div class="member-info">
+                            <h3 class="member-name">Harsh</h3>
+                            <span class="member-role">ML Software Engineer</span>
+                            <p class="member-email">harsh.patswap@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="member-stats">
+                        <div class="token-display">
+                            <div class="token-count neon-text" id="harshTokens">0</div>
+                            <p class="token-label">RIKO TOKENS</p>
+                            <div class="progress-bar-modern">
+                                <div class="progress-fill-modern purple-fill" id="harshProgress"></div>
+                                <div class="progress-glow purple-glow"></div>
+                            </div>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="action-btn quick-award-btn" data-member="6" data-amount="10">+10</button>
+                            <button class="action-btn quick-award-btn" data-member="6" data-amount="20">+20</button>
+                            <button class="action-btn quick-award-btn" data-member="6" data-amount="50">+50</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="activity-stream glass-panel">
+                <h3 class="section-title">LIVE ACTIVITY STREAM</h3>
+                <div class="activity-list" id="activityList">
+                    <!-- Activity items will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Award View -->
+        <div id="awardView" class="view-container hidden">
+            <div class="page-header">
+                <h1 class="page-title">TOKEN DISTRIBUTION</h1>
+                <p class="page-subtitle">Distribute Riko tokens to team members</p>
+            </div>
+
+            <div class="award-section glass-panel">
+                <h3 class="section-title">QUICK DISTRIBUTION</h3>
+                <div class="bulk-actions">
+                    <button class="btn-premium bulk-award" data-amount="10">
+                        <span>Award 10 to All</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                    <button class="btn-premium bulk-award" data-amount="20">
+                        <span>Award 20 to All</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                    <button class="btn-premium bulk-award" data-amount="50">
+                        <span>Award 50 to All</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="manual-award glass-panel">
+                <h3 class="section-title">MANUAL DISTRIBUTION</h3>
+                <form id="awardForm" class="award-form">
+                    <div class="form-group floating-input">
+                        <select id="memberSelect" class="form-control" required>
+                            <option value="">Choose team member...</option>
+                            <option value="1">Ansh Agnihotri</option>
+                            <option value="2">Muskan</option>
+                            <option value="3">Tushar</option>
+                            <option value="4">Yash</option>
+                            <option value="5">Vikramjeet</option>
+                            <option value="6">Harsh</option>
+                            <option value="all">All Team Members</option>
+                        </select>
+                        <label class="floating-label">Team Member</label>
+                        <div class="input-glow"></div>
+                    </div>
+                    <div class="form-group floating-input">
+                        <input type="number" id="tokenAmount" class="form-control" min="1" max="1000" required>
+                        <label class="floating-label">Token Amount</label>
+                        <div class="input-glow"></div>
+                        <small class="form-help">Available: <span id="availableTokens">62,000</span> tokens</small>
+                    </div>
+                    <div class="form-group floating-input">
+                        <textarea id="awardReason" class="form-control" placeholder="Reason for token award..." required></textarea>
+                        <label class="floating-label">Reason</label>
+                        <div class="input-glow"></div>
+                    </div>
+                    <button type="submit" class="btn-premium">
+                        <span>Distribute Tokens</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Calendar View -->
+        <div id="calendarView" class="view-container hidden">
+            <div class="page-header">
+                <h1 class="page-title">ACTIVITY CALENDAR</h1>
+                <p class="page-subtitle">Track login days and token distributions</p>
+            </div>
+
+            <div class="calendar-container glass-panel">
+                <div class="calendar-controls">
+                    <button id="prevMonth" class="nav-btn-small">‹</button>
+                    <h3 id="currentMonth" class="month-title">August 2025</h3>
+                    <button id="nextMonth" class="nav-btn-small">›</button>
+                </div>
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Calendar will be generated by JavaScript -->
+                </div>
+                <div class="calendar-legend">
+                    <div class="legend-item">
+                        <div class="legend-dot admin-login"></div>
+                        <span>Admin Login</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot manual-award"></div>
+                        <span>Manual Award</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot auto-award"></div>
+                        <span>Auto Award</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Award Log View -->
+        <div id="awardLogView" class="view-container hidden">
+            <div class="page-header">
+                <h1 class="page-title">TRANSACTION LOG</h1>
+                <p class="page-subtitle">Complete history of token distributions</p>
+            </div>
+
+            <div class="log-container glass-panel">
+                <div class="log-table-wrapper">
+                    <table class="log-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Action</th>
+                                <th>Member</th>
+                                <th>Amount</th>
+                                <th>Type</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logTableBody">
+                            <!-- Log entries will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <h3 id="confirmTitle">Confirm Action</h3>
+            <p id="confirmMessage">Are you sure you want to proceed?</p>
+            <div class="modal-actions">
+                <button id="confirmCancel" class="btn-secondary">Cancel</button>
+                <button id="confirmOk" class="btn-premium">
+                    <span>Confirm</span>
+                    <div class="btn-glow"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
